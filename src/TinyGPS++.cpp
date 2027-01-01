@@ -72,8 +72,17 @@ bool TinyGPSPlus::encode(char c)
   {
   case ',': // term terminators
     parity ^= (uint8_t)c;
+#if (__cplusplus >= 201703)
+    [[fallthrough]];
+#endif
   case '\r':
+#if (__cplusplus >= 201703)
+    [[fallthrough]];
+#endif
   case '\n':
+#if (__cplusplus >= 201703)
+    [[fallthrough]];
+#endif
   case '*':
     {
       bool isValidSentence = false;
